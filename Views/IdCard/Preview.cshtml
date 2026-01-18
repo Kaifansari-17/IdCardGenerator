@@ -1,0 +1,40 @@
+﻿@model IdCardGenerator.ViewModels.IdCardViewModel
+
+@{
+    int totalCards = Model.Cards.Count;
+    int idsPerPage = Model.IdsPerPage;
+}
+
+@for (int pageStart = 0; pageStart < totalCards; pageStart += idsPerPage)
+{
+    <div class="page">
+
+        @for (int i = pageStart; i < pageStart + idsPerPage && i < totalCards; i++)
+        {
+            <div class="id-card"
+                 style="background:@Model.Theme.BackgroundColor;
+                                color:@Model.Theme.TextColor;
+                                border:2px solid @Model.Theme.BorderColor">
+
+                <img src="@Model.Cards[i].PhotoUrl" class="photo" alt="Photo" />
+                <h4>@Model.Cards[i].Name</h4>
+                <p>@Model.Cards[i].EmployeeId</p>
+                <p>@Model.Cards[i].Department</p>
+            </div>
+        }
+
+    </div>
+
+    @if (pageStart + idsPerPage < totalCards)
+    {
+        <div class="page-break"></div>
+    }
+}
+
+<div class="print-actions">
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    @* <button type="submit" class="btn btn-primary btn-lg">
+        Download PDF
+    </button> *@
+
+</div>

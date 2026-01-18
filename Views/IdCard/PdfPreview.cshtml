@@ -1,0 +1,51 @@
+﻿@model IdCardGenerator.ViewModels.IdCardViewModel
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .page {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            page-break-after: always;
+        }
+
+        .id-card {
+            text-align: center;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    @for (int page = 0; page < Model.Cards.Count; page += Model.IdsPerPage)
+    {
+        <div class="page">
+            @for (int i = page;
+                    i < page + Model.IdsPerPage && i < Model.Cards.Count;
+                    i++)
+            {
+                <div class="id-card"
+                     style="
+                            width:@(Model.CardWidth)px;
+                            height:@(Model.CardHeight)px;
+                            background:@Model.Theme.BackgroundColor;
+                            color:@Model.Theme.TextColor;
+                            border:2px solid @Model.Theme.BorderColor;
+                            padding:10px;
+                         ">
+                    <h4>@Model.Cards[i].Name</h4>
+                    <p>@Model.Cards[i].EmployeeId</p>
+                    <p>@Model.Cards[i].Department</p>
+                </div>
+            }
+        </div>
+    }
+
+</body>
+</html>

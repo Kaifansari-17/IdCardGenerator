@@ -1,0 +1,134 @@
+﻿@{
+    ViewData["Title"] = "CodeSniffs | ID Card Generator";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <!-- BRAND HEADER -->
+           @*  <div class="text-center mb-4">
+                <img src="~/images/codesniffs-logo.png"
+                     alt="CodeSniffs"
+                     class="brand-logo mb-2" />
+
+                <h5 class="fw-bold text-dark mb-0">
+                    CodeSniffs
+                </h5>
+                <small class="text-muted">
+                    Smart ID Card Generator
+                </small>
+            </div> *@
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header">
+                    <small class="text-muted">
+                        Smart ID Card Generator
+                    </small>
+                </div>
+                <div class="card-body p-4">
+
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+
+                        <!-- Excel Upload -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Upload Excel File</label>
+                            <input type="file" name="excelFile" class="form-control" required />
+                            <small class="text-muted">Supports .xlsx files</small>
+                        </div>
+
+                        <hr />
+
+                        <!-- Theme Section -->
+                        <h6 class="fw-bold mb-3">Theme Customization</h6>
+
+                        <div class="row mb-3 text-center">
+                            <div class="col-4">
+                                <label class="form-label">Background</label>
+                                <input type="color" name="BackgroundColor"
+                                       class="form-control form-control-color mx-auto"
+                                       value="#00ffd5" />
+                            </div>
+
+                            <div class="col-4">
+                                <label class="form-label">Text</label>
+                                <input type="color" name="TextColor"
+                                       class="form-control form-control-color mx-auto"
+                                       value="#ffffff" />
+                            </div>
+
+                            <div class="col-4">
+                                <label class="form-label">Border</label>
+                                <input type="color" name="BorderColor"
+                                       class="form-control form-control-color mx-auto"
+                                       value="#000000" />
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <!-- Layout -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                IDs per Page
+                            </label>
+                            <select name="IdsPerPage" class="form-select">
+                                <option value="1">1 per page</option>
+                                <option value="2">2 per page</option>
+                                <option value="3">3 per page</option>
+                                <option value="4">4 per page</option>
+                                <option value="5">5 per page</option>
+                                <option value="6" selected>6 per page (Recommended)</option>
+                                <option value="7">7 per page</option>
+                                <option value="8">8 per page</option>
+                                <option value="9">9 per page</option>
+                                
+                            </select>
+                        </div>
+
+                       @*  <select class="form-select" onchange="setSize(this.value)">
+                            <option value="250,160">Standard</option>
+                            <option value="300,200">Large</option>
+                            <option value="200,130">Compact</option>
+                        </select> *@
+
+                        <div class="row">
+                            <div class="col-6">
+                                <label>Width (px)</label>
+                                <input type="number" name="CardWidth" value="250" class="form-control" />
+                            </div>
+                            <div class="col-6">
+                                <label>Height (px)</label>
+                                <input type="number" name="CardHeight" value="160" class="form-control" />
+                            </div>
+                        </div>
+
+
+
+                        <!-- Submit -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Generate ID Cards
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="card-footer text-center small text-muted">
+                    © @DateTime.Now.Year CodeSniffs • SaaS Edition
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function setSize(val) {
+        let [w, h] = val.split(',');
+        document.querySelector('[name="CardWidth"]').value = w;
+        document.querySelector('[name="CardHeight"]').value = h;
+    }
+</script>

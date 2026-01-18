@@ -1,0 +1,309 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\controllers\\idcardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:controllers\\idcardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\services\\razorviewtostringrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:services\\razorviewtostringrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\services\\excelreaderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:services\\excelreaderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\views\\idcard\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:views\\idcard\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\views\\idcard\\pdfpreview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:views\\idcard\\pdfpreview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\services\\pdfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:services\\pdfservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\viewmodels\\idcardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:viewmodels\\idcardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\models\\idcardmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:models\\idcardmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\models\\thememodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:models\\thememodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\pdf\\idcardpdfdocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:pdf\\idcardpdfdocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\views\\idcard\\preview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:views\\idcard\\preview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\wwwroot\\css\\idcard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:wwwroot\\css\\idcard.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|c:\\users\\admin\\onedrive\\desktop\\project\\idcardgenerator\\wwwroot\\js\\theme.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F5BAC21E-6433-4B24-AD98-7C0D4C082499}|IdCardGenerator.csproj|solutionrelative:wwwroot\\js\\theme.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RazorViewToStringRenderer.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Services\\RazorViewToStringRenderer.cs",
+              "RelativeDocumentMoniker": "Services\\RazorViewToStringRenderer.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Services\\RazorViewToStringRenderer.cs",
+              "RelativeToolTip": "Services\\RazorViewToStringRenderer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T10:20:42.852Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IdCardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\ViewModels\\IdCardViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\IdCardViewModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\ViewModels\\IdCardViewModel.cs",
+              "RelativeToolTip": "ViewModels\\IdCardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T08:31:53.632Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IdCardModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Models\\IdCardModel.cs",
+              "RelativeDocumentMoniker": "Models\\IdCardModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Models\\IdCardModel.cs",
+              "RelativeToolTip": "Models\\IdCardModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T08:31:11.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IdCardController.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Controllers\\IdCardController.cs",
+              "RelativeDocumentMoniker": "Controllers\\IdCardController.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Controllers\\IdCardController.cs",
+              "RelativeToolTip": "Controllers\\IdCardController.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAgwDIAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T08:30:52.506Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Upload.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\IdCard\\Upload.cshtml",
+              "RelativeDocumentMoniker": "Views\\IdCard\\Upload.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\IdCard\\Upload.cshtml",
+              "RelativeToolTip": "Views\\IdCard\\Upload.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAwwF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T08:37:54.277Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ExcelReaderService.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Services\\ExcelReaderService.cs",
+              "RelativeDocumentMoniker": "Services\\ExcelReaderService.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Services\\ExcelReaderService.cs",
+              "RelativeToolTip": "Services\\ExcelReaderService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvw8AAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T08:32:19.786Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAAcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T08:44:56.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PdfService.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Services\\PdfService.cs",
+              "RelativeDocumentMoniker": "Services\\PdfService.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Services\\PdfService.cs",
+              "RelativeToolTip": "Services\\PdfService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T10:20:14.685Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PdfPreview.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\IdCard\\PdfPreview.cshtml",
+              "RelativeDocumentMoniker": "Views\\IdCard\\PdfPreview.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\IdCard\\PdfPreview.cshtml",
+              "RelativeToolTip": "Views\\IdCard\\PdfPreview.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAwwCsAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T10:22:08.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ThemeModel.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Models\\ThemeModel.cs",
+              "RelativeDocumentMoniker": "Models\\ThemeModel.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Models\\ThemeModel.cs",
+              "RelativeToolTip": "Models\\ThemeModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T08:31:26.02Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IdCardPdfDocument.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Pdf\\IdCardPdfDocument.cs",
+              "RelativeDocumentMoniker": "Pdf\\IdCardPdfDocument.cs",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Pdf\\IdCardPdfDocument.cs",
+              "RelativeToolTip": "Pdf\\IdCardPdfDocument.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAswEAAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T09:58:08.852Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Preview.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\IdCard\\Preview.cshtml",
+              "RelativeDocumentMoniker": "Views\\IdCard\\Preview.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\IdCard\\Preview.cshtml",
+              "RelativeToolTip": "Views\\IdCard\\Preview.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACQAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T08:39:28.4Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-18T08:51:37.735Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "wwwroot\\css\\site.css",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAiwIQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-18T08:42:13.789Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAACoAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-18T09:03:00.009Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "idcard.css",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\wwwroot\\css\\idcard.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\idcard.css",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\wwwroot\\css\\idcard.css",
+              "RelativeToolTip": "wwwroot\\css\\idcard.css",
+              "ViewState": "AgIAACEAAAAAAAAAAAAiwC8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-18T08:33:06.185Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "theme.js",
+              "DocumentMoniker": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\wwwroot\\js\\theme.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\theme.js",
+              "ToolTip": "C:\\Users\\Admin\\OneDrive\\Desktop\\project\\IdCardGenerator\\wwwroot\\js\\theme.js",
+              "RelativeToolTip": "wwwroot\\js\\theme.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-18T08:33:27.321Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
