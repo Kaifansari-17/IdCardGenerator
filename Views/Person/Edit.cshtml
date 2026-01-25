@@ -1,0 +1,78 @@
+﻿@model IdCardGenerator.Models.Person
+
+<h4>Edit Person</h4>
+
+<form method="post">
+
+    <input type="hidden" asp-for="PersonId" />
+
+    <!-- PERSON TYPE -->
+    <div class="mb-3">
+        <label class="form-label">Person Type</label>
+        <select asp-for="PersonType" class="form-control" id="personType">
+            <option>Student</option>
+            <option>Employee</option>
+        </select>
+    </div>
+
+    <!-- COMMON -->
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>First Name</label>
+            <input asp-for="FirstName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Last Name</label>
+            <input asp-for="LastName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Mobile No</label>
+            <input asp-for="MobileNo" class="form-control" />
+        </div>
+    </div>
+
+    <!-- STUDENT -->
+    <div id="studentFields">
+        <h6 class="text-secondary mt-3">Student Details</h6>
+
+        <input asp-for="RollNo" class="form-control mb-2" placeholder="Roll No" />
+        <input asp-for="Course" class="form-control mb-2" placeholder="Course" />
+        <input asp-for="Standard" class="form-control mb-2" placeholder="Standard" />
+        <input asp-for="Division" class="form-control mb-2" placeholder="Division" />
+    </div>
+
+    <!-- EMPLOYEE -->
+    <div id="employeeFields">
+        <h6 class="text-secondary mt-3">Employee Details</h6>
+
+        <input asp-for="EmployeeCode" class="form-control mb-2" placeholder="Employee Code" />
+        <input asp-for="Department" class="form-control mb-2" placeholder="Department" />
+        <input asp-for="Designation" class="form-control mb-2" placeholder="Designation" />
+        <input asp-for="Salary" class="form-control mb-2" placeholder="Salary" />
+    </div>
+
+    <button class="btn btn-primary mt-3">Update</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>
+
+</form>
+@section Scripts {
+    <script>
+        function toggleFields() {
+            let type = document.getElementById("personType").value;
+            document.getElementById("studentFields").style.display =
+                type === "Student" ? "block" : "none";
+            document.getElementById("employeeFields").style.display =
+                type === "Employee" ? "block" : "none";
+        }
+
+        document.getElementById("personType").addEventListener("change", toggleFields);
+        toggleFields(); // on page load
+    </script>
+}

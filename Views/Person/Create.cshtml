@@ -1,0 +1,125 @@
+﻿@model IdCardGenerator.Models.Person
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Person</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" enctype="multipart/form-data">
+
+            <!-- PERSON TYPE -->
+            <div class="mb-3">
+                <label class="form-label">Person Type</label>
+                <select id="personType" name="PersonType" class="form-control" required>
+                    <option value="">-- Select --</option>
+                    <option value="Student">Student</option>
+                    <option value="Employee">Employee</option>
+                </select>
+            </div>
+
+            <!-- COMMON DETAILS -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input name="FirstName" class="form-control" placeholder="Enter first name" required />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input name="LastName" class="form-control" placeholder="Enter last name" required />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="Email" class="form-control" placeholder="Enter email" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mobile No</label>
+                    <input name="MobileNo" class="form-control" placeholder="Enter mobile number" />
+                </div>
+            </div>
+
+            <!-- STUDENT DETAILS -->
+            <div id="studentFields" style="display:none">
+                <h6 class="mt-3 mb-2 text-secondary">Student Details</h6>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Roll Number</label>
+                        <input name="RollNo" class="form-control" placeholder="Enter roll number" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Course</label>
+                        <input name="Course" class="form-control" placeholder="Enter course" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Admission Date</label>
+                        <input type="date" name="AdmissionDate" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMPLOYEE DETAILS -->
+            <div id="employeeFields" style="display:none">
+                <h6 class="mt-3 mb-2 text-secondary">Employee Details</h6>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Employee Code</label>
+                        <input name="EmployeeCode" class="form-control" placeholder="Enter employee code" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Department</label>
+                        <input name="Department" class="form-control" placeholder="Enter department" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Designation</label>
+                        <input name="Designation" class="form-control" placeholder="Enter designation" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Salary</label>
+                        <input type="number" name="Salary" class="form-control" placeholder="Enter salary" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHOTO -->
+            <div class="mb-3">
+                <label class="form-label">Photo</label>
+               @* <input type="file" name="Photo" class="form-control" accept="image/*" /> *@
+                <input type="file" name="Photo" class="form-control" />
+
+            </div>
+
+            <!-- ACTION -->
+            <button class="btn btn-primary px-4">Save</button>
+
+        </form>
+
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    <script>
+        $("#personType").on("change", function () {
+            const type = $(this).val();
+            $("#studentFields").toggle(type === "Student");
+            $("#employeeFields").toggle(type === "Employee");
+        });
+    </script>
+}

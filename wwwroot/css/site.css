@@ -17,7 +17,7 @@ body {
     margin: 0;
     margin-bottom: 60px;
     min-height: 100vh;
-    background: radial-gradient(circle at top, #0f172a, #020617);
+    background: white;
 }
 
 /* =========================
@@ -144,4 +144,46 @@ body {
     .app-content {
         padding-top: 0;
     }
+}
+/* ===== PROFILE ===== */
+/* ===== PROFILE (NAME ALWAYS VISIBLE) ===== */
+.profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-decoration: none !important;
+    /* HIGH CONTRAST FOR DARK HEADER */
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
+}
+
+    .profile-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+/* Avatar */
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    /* Strong white border */
+    border: 2px solid #ffffff;
+    object-fit: cover;
+    background-color: #020617;
+}
+
+/* Username */
+.profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    /* PURE WHITE FOR VISIBILITY */
+    color: #ffffff;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.profile-btn::after {
+    filter: brightness(5);
 }

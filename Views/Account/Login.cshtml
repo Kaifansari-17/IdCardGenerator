@@ -1,0 +1,33 @@
+﻿@model IdCardGenerator.Models.User
+
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow" style="width: 400px;">
+        <div class="card-header text-center">
+            <h4>Login</h4>
+        </div>
+
+        <div class="card-body">
+            <form  method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label"></label>
+                    <input asp-for="UserName" type="text" class="form-control" placeholder="Enter Username" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Enter Password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+                <a asp-action="Register">New User Get the Registration Done</a>
+                <p style="color:red">@ViewBag.Message</p>
+            </form>
+        </div>
+    </div>
+</div>

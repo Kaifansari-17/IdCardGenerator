@@ -1,0 +1,241 @@
+﻿@model IEnumerable<IdCardGenerator.Models.Person>
+
+@{
+    ViewData["Title"] = "Person List";
+    string search = ViewBag.Search ?? "";
+}
+
+<!-- ================= EXCEL UPLOAD (ADMIN ONLY) ================= -->
+@if (ViewContext.HttpContext.Session.GetString("UserType") == "Admin")
+{
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0">📤 Upload Excel (Dynamic)</h5>
+                <a asp-action="Create" class="btn btn-primary btn-sm">
+                    + Add Person
+                </a>
+            </div>
+
+            <p class="text-muted mb-3" style="font-size:14px">
+                Excel headers must match <strong>Person model property names</strong>.
+                Column order does not matter. Missing columns will be ignored.
+            </p>
+
+            <!-- SUCCESS / ERROR -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Success"]
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["Error"]
+                </div>
+            }
+
+            <!-- UPLOAD FORM -->
+            <form asp-action="UploadExcel"
+                  asp-controller="Person"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-6">
+                        <input type="file"
+                               name="file"
+                               class="form-control"
+                               accept=".xlsx,.xls"
+                               required />
+                    </div>
+
+                    <div class="col-md-3">
+                        <button type="submit"
+                                class="btn btn-outline-primary w-100">
+                            Upload Excel
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+}
+
+<!-- ================= PAGE HEADER ================= -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Person List</h4>
+</div>
+
+<!-- ================= SEARCH ================= -->
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text"
+               name="search"
+               value="@search"
+               class="form-control"
+               placeholder="Search by name / email / mobile" />
+        <button class="btn btn-outline-primary">
+            Search
+        </button>
+    </div>
+</form>
+
+<!-- ================= TABLE ================= -->
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Type</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Department / Course</th>
+                <th width="160">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int i = 0;
+                foreach (var item in Model)
+                {
+                    i++;
+                    <tr>
+                        <td>@i</td>
+
+                        <td>
+                            @if (item.PersonType == "Student")
+                            {
+                                <span class="badge bg-info">Student</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Employee</span>
+                            }
+                </td>
+
+                <td>@item.FirstName @item.LastName</td>
+                <td>@item.Email</td>
+                <td>@item.MobileNo</td>
+
+                <td>
+                    @(item.PersonType == "Student"
+                                        ? item.Course
+                                        : item.Department)
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.PhotoPath))
+                            {
+                                <img src="@item.PhotoPath" width="40" height="40" style="border-radius:50%" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">No Photo</span>
+                            }
+                        </td>
+
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@item.PersonId"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            @if (ViewContext.HttpContext.Session.GetString("UserType") == "Admin")
+                            {
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.PersonId"
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Are you sure?')">
+                                    Delete
+                                </a>
+
+                                <!-- NEW UPLOAD PHOTO BUTTON -->
+                                <button class="btn btn-sm btn-info"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#photoModal"
+                                        onclick="setPersonId(@item.PersonId)">
+                                    Upload Photo
+                                </button>
+                            }
+                        </td>
+
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted">
+                        No records found
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+<!-- PHOTO UPLOAD MODAL -->
+<div class="modal fade" id="photoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form asp-action="UploadPhoto"
+                  asp-controller="Person"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" name="PersonId" id="photoPersonId" />
+
+                    <input type="file"
+                           name="Photo"
+                           class="form-control"
+                           accept="image/*"
+                           required />
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        Upload
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function setPersonId(id) {
+            document.getElementById("photoPersonId").value = id;
+        }
+    </script>
+    <script>
+        // prevent double submit
+        document.querySelector("form[enctype='multipart/form-data']")?.addEventListener("submit", function () {
+            const btn = this.querySelector("button");
+            btn.innerText = "Uploading...";
+            btn.disabled = true;
+        });
+    </script>
+}
+
+

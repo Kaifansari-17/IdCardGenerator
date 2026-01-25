@@ -1,0 +1,34 @@
+﻿@model IdCardGenerator.Models.User
+
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow" style="width: 400px;">
+        <div class="card-header text-center">
+            <h4>Register</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+                <h3>Register</h3>
+
+                <input type="text" name="UserName" placeholder="Username" required />
+                <br /><br />
+
+                <input type="password" name="Password" placeholder="Password" required />
+                <br /><br />
+
+                <input type="number" name="EntityId" placeholder="Entity Id" required />
+                <br /><br />
+
+                <input type="text" name="UserType" placeholder="User Type" />
+                <br /><br />
+
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+

@@ -5,6 +5,8 @@ using System.ComponentModel;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
+
 // ? THIS IS THE CORRECT LINE FOR YOUR VERSION
 //QuestPDF.Settings.License = LicenseType.Community;
 
@@ -14,7 +16,7 @@ ExcelPackage.License.SetNonCommercialPersonal("Mohammed Kaif Ansari");
 
 builder.Services.AddControllersWithViews();
 
-
+builder.Services.AddSession();
 // ? REGISTER SERVICES (VERY IMPORTANT)
 builder.Services.AddScoped<ExcelReaderService>();
 builder.Services.AddScoped<PdfService>();
@@ -34,12 +36,15 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+app.UseSession();
+
+
 app.UseRouting();
 
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=IdCard}/{action=Upload}/{id?}");
+    pattern: "{controller=Account}/{action=Login}/{id?}");
 
 app.Run();

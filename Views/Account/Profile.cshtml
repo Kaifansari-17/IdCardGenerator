@@ -1,0 +1,9 @@
+﻿<h4>My Profile</h4>
+
+<div class="card border-0 shadow-sm mt-3">
+    <div class="card-body">
+        <p><strong>Username:</strong> @Context.Session.GetString("UserName")</p>
+        <p><strong>User Type:</strong> @Context.Session.GetString("UserType")</p>
+        <p><strong>Entity ID:</strong> @Context.Session.GetInt32("EntityId")</p>
+    </div>
+</div>

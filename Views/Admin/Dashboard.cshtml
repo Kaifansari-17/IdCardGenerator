@@ -1,0 +1,53 @@
+﻿@model IEnumerable<IdCardGenerator.Models.EntityDashboardVM>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h3 class="mb-4">📊 Admin Dashboard</h3>
+
+<div class="row mb-4">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3 mb-3">
+            <a asp-controller="Person"
+               asp-action="Index"
+               asp-route-entityId="@item.EntityId"
+               class="text-decoration-none">
+
+                <div class="card shadow-sm text-center">
+                    <div class="card-body">
+                        <h6 class="text-muted">@item.EntityType</h6>
+                        <h5>@item.EntityName</h5>
+                        <h2 class="text-primary">@item.TotalPersons</h2>
+                        <small>Total Records</small>
+                    </div>
+                </div>
+
+            </a>
+        </div>
+    }
+
+</div>
+
+<hr />
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Entity Name</th>
+            <th>Entity Type</th>
+            <th>Total Persons</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EntityName</td>
+                <td>@item.EntityType</td>
+                <td>@item.TotalPersons</td>
+            </tr>
+        }
+    </tbody>
+</table>
