@@ -94,7 +94,8 @@ namespace IdCardGenerator.Controllers
                     Email = dr["Email"].ToString(),
                     MobileNo = dr["MobileNo"].ToString(),
                     Course = dr["Course"]?.ToString(),
-                    Department = dr["Department"]?.ToString()
+                    Department = dr["Department"]?.ToString(),
+                    PhotoPath = dr["PhotoPath"]?.ToString()
                 });
             }
 
@@ -343,8 +344,7 @@ namespace IdCardGenerator.Controllers
         [HttpPost]
         public IActionResult UploadExcel(IFormFile file)
         {
-            if (HttpContext.Session.GetString("UserType") != "Admin")
-                return Unauthorized();
+          
 
             if (file == null || file.Length == 0)
             {
@@ -422,27 +422,79 @@ namespace IdCardGenerator.Controllers
         }
 
         // ================= DYNAMIC INSERT =================
+        //private void InsertPersonDynamic(Person model)
+        //{
+        //    int userId = HttpContext.Session.GetInt32("UserId") ?? 0;
+        //    int entityId = HttpContext.Session.GetInt32("EntityId") ?? 0;
+
+        //    using SqlConnection con = GetConnection();
+        //    using SqlCommand cmd = new SqlCommand("sp_InsertPerson", con);
+        //    cmd.CommandType = CommandType.StoredProcedure;
+
+        //    // Add ALL parameters dynamically
+        //    foreach (PropertyInfo prop in typeof(Person).GetProperties())
+        //    {
+        //        if (prop.Name == "PersonId") continue;
+
+        //        object? value = prop.GetValue(model);
+        //        cmd.Parameters.AddWithValue(
+        //            "@" + prop.Name,
+        //            value ?? DBNull.Value
+        //        );
+        //    }
+        //    cmd.Parameters.AddWithValue("@CreatedBy",userId);
+        //    cmd.Parameters.AddWithValue("@EntityId", entityId);
+
+        //    con.Open();
+        //    cmd.ExecuteNonQuery();
+        //}
+
+
         private void InsertPersonDynamic(Person model)
         {
+            int userId = HttpContext.Session.GetInt32("UserId") ?? 0;
+            int entityId = HttpContext.Session.GetInt32("EntityId") ?? 0;
+
             using SqlConnection con = GetConnection();
             using SqlCommand cmd = new SqlCommand("sp_InsertPerson", con);
             cmd.CommandType = CommandType.StoredProcedure;
 
-            // Add ALL parameters dynamically
-            foreach (PropertyInfo prop in typeof(Person).GetProperties())
-            {
-                if (prop.Name == "PersonId") continue;
+            cmd.Parameters.AddWithValue("@PersonType", model.PersonType);
+            cmd.Parameters.AddWithValue("@FirstName", model.FirstName);
+            cmd.Parameters.AddWithValue("@LastName", model.LastName);
+            cmd.Parameters.AddWithValue("@Gender", (object?)model.Gender ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@DateOfBirth", (object?)model.DateOfBirth ?? DBNull.Value);
 
-                object? value = prop.GetValue(model);
-                cmd.Parameters.AddWithValue(
-                    "@" + prop.Name,
-                    value ?? DBNull.Value
-                );
-            }
+            cmd.Parameters.AddWithValue("@Email", (object?)model.Email ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@MobileNo", (object?)model.MobileNo ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Address", (object?)model.Address ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@City", (object?)model.City ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@State", (object?)model.State ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Pincode", (object?)model.Pincode ?? DBNull.Value);
+
+            cmd.Parameters.AddWithValue("@AadhaarNo", (object?)model.AadhaarNo ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@PANNo", (object?)model.PANNo ?? DBNull.Value);
+
+            cmd.Parameters.AddWithValue("@RollNo", (object?)model.RollNo ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Course", (object?)model.Course ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Standard", (object?)model.Standard ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Division", (object?)model.Division ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@AdmissionDate", (object?)model.AdmissionDate ?? DBNull.Value);
+
+            cmd.Parameters.AddWithValue("@EmployeeCode", (object?)model.EmployeeCode ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Department", (object?)model.Department ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Designation", (object?)model.Designation ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@DateOfJoining", (object?)model.DateOfJoining ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Salary", (object?)model.Salary ?? DBNull.Value);
+
+            cmd.Parameters.AddWithValue("@PhotoPath", (object?)model.PhotoPath ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@CreatedBy", userId);
+            cmd.Parameters.AddWithValue("@EntityId", entityId);
 
             con.Open();
             cmd.ExecuteNonQuery();
         }
+
 
         // ================= TYPE CONVERSION =================
         private object? ConvertValue(string value, Type targetType)
@@ -466,31 +518,72 @@ namespace IdCardGenerator.Controllers
         }
 
 
+        //[HttpPost]
+        //public IActionResult UploadPhoto(int PersonId, IFormFile Photo)
+        //{
+
+        //    if (Photo == null || Photo.Length == 0)
+        //        return RedirectToAction("Index");
+
+        //    string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
+
+        //    if (!Directory.Exists(uploadsFolder))
+        //        Directory.CreateDirectory(uploadsFolder);
+
+        //    string fileName = Guid.NewGuid() + Path.GetExtension(Photo.FileName);
+        //    string filePath = Path.Combine(uploadsFolder, fileName);
+
+        //    using (var stream = new FileStream(filePath, FileMode.Create))
+        //    {
+        //        Photo.CopyTo(stream);
+        //    }
+
+        //    using SqlConnection con = GetConnection();
+        //    using SqlCommand cmd = new SqlCommand(
+        //        "UPDATE Person SET PhotoPath=@PhotoPath WHERE PersonId=@PersonId", con);
+
+        //    cmd.Parameters.AddWithValue("@PhotoPath", "/uploads/" + fileName);
+        //    cmd.Parameters.AddWithValue("@PersonId", PersonId);
+
+        //    con.Open();
+        //    cmd.ExecuteNonQuery();
+
+        //    return RedirectToAction("Index");
+        //}
+
+
         [HttpPost]
-        public IActionResult UploadPhoto(int PersonId, IFormFile Photo)
+        public IActionResult UploadPhoto(int PersonId, IFormFile Photo, string CapturedImage)
         {
+            string photoPath = null;
 
-            if (Photo == null || Photo.Length == 0)
-                return RedirectToAction("Index");
-
-            string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
-
-            if (!Directory.Exists(uploadsFolder))
-                Directory.CreateDirectory(uploadsFolder);
-
-            string fileName = Guid.NewGuid() + Path.GetExtension(Photo.FileName);
-            string filePath = Path.Combine(uploadsFolder, fileName);
-
-            using (var stream = new FileStream(filePath, FileMode.Create))
+            // OPTION 1: File upload
+            if (Photo != null && Photo.Length > 0)
             {
-                Photo.CopyTo(stream);
+                photoPath = SaveFile(Photo);
+            }
+            // OPTION 2: Camera image (base64)
+            else if (!string.IsNullOrEmpty(CapturedImage))
+            {
+                var base64Data = CapturedImage.Split(',')[1];
+                byte[] imageBytes = Convert.FromBase64String(base64Data);
+
+                string folder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
+                Directory.CreateDirectory(folder);
+
+                string fileName = Guid.NewGuid() + ".png";
+                string filePath = Path.Combine(folder, fileName);
+
+                System.IO.File.WriteAllBytes(filePath, imageBytes);
+
+                photoPath = "/uploads/" + fileName;
             }
 
             using SqlConnection con = GetConnection();
             using SqlCommand cmd = new SqlCommand(
                 "UPDATE Person SET PhotoPath=@PhotoPath WHERE PersonId=@PersonId", con);
 
-            cmd.Parameters.AddWithValue("@PhotoPath", "/uploads/" + fileName);
+            cmd.Parameters.AddWithValue("@PhotoPath", (object?)photoPath ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@PersonId", PersonId);
 
             con.Open();
@@ -498,6 +591,21 @@ namespace IdCardGenerator.Controllers
 
             return RedirectToAction("Index");
         }
+
+        private string SaveFile(IFormFile file)
+        {
+            string folder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
+            Directory.CreateDirectory(folder);
+
+            string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+            string path = Path.Combine(folder, fileName);
+
+            using var stream = new FileStream(path, FileMode.Create);
+            file.CopyTo(stream);
+
+            return "/uploads/" + fileName;
+        }
+
     }
 
 }

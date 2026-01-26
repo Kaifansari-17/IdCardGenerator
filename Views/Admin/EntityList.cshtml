@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Entity>
+
+<h3>Entities</h3>
+<a asp-action="CreateEntity" class="btn btn-primary mb-2">+ Add Entity</a>
+
+<table class="table table-bordered">
+    <tr><th>Name</th><th>Type</th><th>Action</th></tr>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td>@e.EntityName</td>
+            <td>@e.EntityType</td>
+            <td>
+                <a asp-action="EditEntity" asp-route-id="@e.Id">Edit</a> |
+                <a asp-action="DeleteEntity" asp-route-id="@e.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
+<hr />
+<a asp-action="Dashboard">Back to Dashboard</a>

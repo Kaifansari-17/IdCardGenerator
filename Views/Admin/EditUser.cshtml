@@ -1,0 +1,43 @@
+﻿@model IdCardGenerator.Models.User
+@{
+    var entities = ViewBag.Entities as List<IdCardGenerator.Models.Entity>;
+}
+
+<h3>Edit User</h3>
+
+<form method="post">
+    <input type="hidden" asp-for="UserId" />
+
+    <div class="mb-3">
+        <label>User Name</label>
+        <input asp-for="UserName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Entity</label>
+        <select asp-for="EntityId" class="form-control">
+            @foreach (var e in entities)
+            {
+                <option value="@e.Id" selected="@(Model.EntityId==e.Id)">
+                    @e.EntityName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>User Type</label>
+        <select asp-for="UserType" class="form-control">
+            <option selected="@(Model.UserType == "Admin")">Admin</option>
+            <option selected="@(Model.UserType == "User")">User</option>
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Update</button>
+    <a asp-action="UserList" class="btn btn-secondary">Back</a>
+</form>

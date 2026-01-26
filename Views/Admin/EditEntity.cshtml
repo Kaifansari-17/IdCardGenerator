@@ -1,0 +1,20 @@
+﻿@model IdCardGenerator.Models.Entity
+
+<h3>Edit Entity</h3>
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Entity Name</label>
+        <input asp-for="EntityName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Entity Type</label>
+        <input asp-for="EntityType" class="form-control" required />
+    </div>
+
+    <button class="btn btn-primary">Update</button>
+    <a asp-action="EntityList" class="btn btn-secondary">Back</a>
+</form>

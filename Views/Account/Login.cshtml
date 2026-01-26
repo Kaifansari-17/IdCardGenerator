@@ -7,7 +7,7 @@
         </div>
 
         <div class="card-body">
-            <form  method="post">
+            <form method="post">
                 @Html.AntiForgeryToken()
 
                 <div class="mb-3">
@@ -25,7 +25,7 @@
                 <div class="d-grid">
                     <button type="submit" class="btn btn-primary">Login</button>
                 </div>
-                <a asp-action="Register">New User Get the Registration Done</a>
+
                 <p style="color:red">@ViewBag.Message</p>
             </form>
         </div>

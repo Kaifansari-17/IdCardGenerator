@@ -6,64 +6,63 @@
 }
 
 <!-- ================= EXCEL UPLOAD (ADMIN ONLY) ================= -->
-@if (ViewContext.HttpContext.Session.GetString("UserType") == "Admin")
-{
-    <div class="card mb-4 shadow-sm">
-        <div class="card-body">
 
-            <div class="d-flex justify-content-between align-items-center mb-2">
-                <h5 class="mb-0">📤 Upload Excel (Dynamic)</h5>
-                <a asp-action="Create" class="btn btn-primary btn-sm">
-                    + Add Person
-                </a>
-            </div>
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
 
-            <p class="text-muted mb-3" style="font-size:14px">
-                Excel headers must match <strong>Person model property names</strong>.
-                Column order does not matter. Missing columns will be ignored.
-            </p>
-
-            <!-- SUCCESS / ERROR -->
-            @if (TempData["Success"] != null)
-            {
-                <div class="alert alert-success">
-                    @TempData["Success"]
-                </div>
-            }
-            @if (TempData["Error"] != null)
-            {
-                <div class="alert alert-danger">
-                    @TempData["Error"]
-                </div>
-            }
-
-            <!-- UPLOAD FORM -->
-            <form asp-action="UploadExcel"
-                  asp-controller="Person"
-                  method="post"
-                  enctype="multipart/form-data">
-
-                <div class="row g-2 align-items-center">
-                    <div class="col-md-6">
-                        <input type="file"
-                               name="file"
-                               class="form-control"
-                               accept=".xlsx,.xls"
-                               required />
-                    </div>
-
-                    <div class="col-md-3">
-                        <button type="submit"
-                                class="btn btn-outline-primary w-100">
-                            Upload Excel
-                        </button>
-                    </div>
-                </div>
-            </form>
-
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">📤 Upload Excel (Dynamic)</h5>
+            <a asp-action="Create" class="btn btn-primary btn-sm">
+                + Add Person
+            </a>
         </div>
+
+        <p class="text-muted mb-3" style="font-size:14px">
+            Excel headers must match <strong>Person model property names</strong>.
+            Column order does not matter. Missing columns will be ignored.
+        </p>
+
+        <!-- SUCCESS / ERROR -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <!-- UPLOAD FORM -->
+        <form asp-action="UploadExcel"
+              asp-controller="Person"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div class="row g-2 align-items-center">
+                <div class="col-md-6">
+                    <input type="file"
+                           name="file"
+                           class="form-control"
+                           accept=".xlsx,.xls"
+                           required />
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit"
+                            class="btn btn-outline-primary w-100">
+                        Upload Excel
+                    </button>
+                </div>
+            </div>
+        </form>
+
     </div>
-}
+</div>
+
 
 <!-- ================= PAGE HEADER ================= -->
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -95,6 +94,7 @@
                 <th>Email</th>
                 <th>Mobile</th>
                 <th>Department / Course</th>
+                <th>Photo</th>
                 <th width="160">Action</th>
             </tr>
         </thead>
@@ -147,23 +147,22 @@
                                 Edit
                             </a>
 
-                            @if (ViewContext.HttpContext.Session.GetString("UserType") == "Admin")
-                            {
-                                <a asp-action="Delete"
-                                   asp-route-id="@item.PersonId"
-                                   class="btn btn-sm btn-danger"
-                                   onclick="return confirm('Are you sure?')">
-                                    Delete
-                                </a>
 
-                                <!-- NEW UPLOAD PHOTO BUTTON -->
-                                <button class="btn btn-sm btn-info"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#photoModal"
-                                        onclick="setPersonId(@item.PersonId)">
-                                    Upload Photo
-                                </button>
-                            }
+                            <a asp-action="Delete"
+                               asp-route-id="@item.PersonId"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure?')">
+                                Delete
+                            </a>
+
+                            <!-- NEW UPLOAD PHOTO BUTTON -->
+                            <button class="btn btn-sm btn-info"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#photoModal"
+                                    onclick="setPersonId(@item.PersonId)">
+                                Upload Photo
+                            </button>
+
                         </td>
 
                     </tr>
@@ -181,7 +180,7 @@
     </table>
 </div>
 
-
+@* 
 <!-- PHOTO UPLOAD MODAL -->
 <div class="modal fade" id="photoModal" tabindex="-1">
     <div class="modal-dialog">
@@ -221,9 +220,90 @@
         </div>
     </div>
 </div>
+ *@
+
+<!-- PHOTO UPLOAD MODAL -->
+<div class="modal fade" id="photoModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <form asp-action="UploadPhoto"
+                  asp-controller="Person"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload / Capture Photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" name="PersonId" id="photoPersonId" />
+
+                    <!-- TABS -->
+                    <ul class="nav nav-tabs mb-3" id="photoTab" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#uploadTab" type="button">
+                                📁 Upload File
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cameraTab" type="button">
+                                📷 Use Camera
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+
+                        <!-- OPTION 1: FILE UPLOAD -->
+                        <div class="tab-pane fade show active" id="uploadTab">
+                            <input type="file"
+                                   name="Photo"
+                                   class="form-control"
+                                   accept="image/*" />
+                        </div>
+
+                        <!-- OPTION 2: CAMERA -->
+                        <div class="tab-pane fade" id="cameraTab">
+
+                            <video id="video" width="100%" autoplay></video>
+
+                            <button type="button"
+                                    class="btn btn-success mt-2"
+                                    onclick="takePhoto()">
+                                📸 Capture
+                            </button>
+
+                            <canvas id="canvas" style="display:none;"></canvas>
+
+                            <!-- This will be sent as file -->
+                            <input type="hidden" name="CapturedImage" id="CapturedImage" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        Upload
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
 
 @section Scripts {
-    <script>
+    @*   <script>
         function setPersonId(id) {
             document.getElementById("photoPersonId").value = id;
         }
@@ -235,7 +315,48 @@
             btn.innerText = "Uploading...";
             btn.disabled = true;
         });
+    </script> *@
+
+    <script>
+        function setPersonId(id) {
+            document.getElementById("photoPersonId").value = id;
+        }
+
+        let videoStream;
+
+        // When camera tab is opened
+        document.addEventListener("shown.bs.tab", function (e) {
+            if (e.target.dataset.bsTarget === "#cameraTab") {
+                startCamera();
+            }
+        });
+
+        function startCamera() {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    videoStream = stream;
+                    document.getElementById("video").srcObject = stream;
+                })
+                .catch(err => alert("Camera access denied"));
+        }
+
+        function takePhoto() {
+            let video = document.getElementById("video");
+            let canvas = document.getElementById("canvas");
+            let ctx = canvas.getContext("2d");
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            ctx.drawImage(video, 0, 0);
+
+            let dataUrl = canvas.toDataURL("image/png");
+            document.getElementById("CapturedImage").value = dataUrl;
+
+            alert("Photo captured successfully!");
+        }
     </script>
+
 }
 
 

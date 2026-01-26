@@ -4,50 +4,81 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<h3 class="mb-4">📊 Admin Dashboard</h3>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>📊 Admin Dashboard</h3>
 
+    <div>
+        <a asp-action="UserList" class="btn btn-outline-primary me-2">
+            👤 Manage Users
+        </a>
+        <a asp-action="EntityList" class="btn btn-outline-secondary">
+            🏢 Manage Entities
+        </a>
+    </div>
+</div>
+
+<!-- SUMMARY CARDS -->
 <div class="row mb-4">
     @foreach (var item in Model)
     {
-        <div class="col-md-3 mb-3">
+        <div class="col-md-3 col-sm-6 mb-3">
             <a asp-controller="Person"
                asp-action="Index"
                asp-route-entityId="@item.EntityId"
                class="text-decoration-none">
 
-                <div class="card shadow-sm text-center">
-                    <div class="card-body">
-                        <h6 class="text-muted">@item.EntityType</h6>
-                        <h5>@item.EntityName</h5>
-                        <h2 class="text-primary">@item.TotalPersons</h2>
-                        <small>Total Records</small>
+                <div class="card shadow-sm h-100 border-0">
+                    <div class="card-body text-center">
+                        <div class="mb-2">
+                            <span class="badge bg-light text-dark">@item.EntityType</span>
+                        </div>
+
+                        <h5 class="fw-bold">@item.EntityName</h5>
+
+                        <h2 class="text-primary fw-bold mt-2">
+                            @item.TotalPersons
+                        </h2>
+
+                        <small class="text-muted">Total Persons</small>
                     </div>
                 </div>
 
             </a>
         </div>
     }
-
 </div>
 
 <hr />
 
-<table class="table table-bordered table-hover">
-    <thead class="table-light">
-        <tr>
-            <th>Entity Name</th>
-            <th>Entity Type</th>
-            <th>Total Persons</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.EntityName</td>
-                <td>@item.EntityType</td>
-                <td>@item.TotalPersons</td>
-            </tr>
-        }
-    </tbody>
-</table>
+<!-- TABLE VIEW -->
+<div class="card shadow-sm">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">📋 Entity Summary</h5>
+    </div>
+
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Entity Name</th>
+                    <th>Entity Type</th>
+                    <th>Total Persons</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.EntityName</td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                @item.EntityType
+                            </span>
+                        </td>
+                        <td class="fw-bold">@item.TotalPersons</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
